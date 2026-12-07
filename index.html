@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Зимняя эстафета · Совет Первых Республики Коми</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23d90912'/><path d='M9 15L23 6L17 26L15 17L9 15Z' fill='%23ffffff'/></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <img src="assets/logo_short_red.png" alt="Движение Первых" class="brand-logo" />
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-sub">Совет Первых · Республика Коми</span>
+      </div>
+      <div class="header-actions">
+        <span class="proto-badge">Черновой прототип</span>
+        <button type="button" class="btn btn-primary" id="open-add-btn">
+          + Оценить отделение
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <svg class="hero-arrow" aria-hidden="true" viewBox="0 0 420 420" fill="none">
+        <path d="M70 180L360 20L230 390L190 210L70 180Z" fill="#FFFFFF" />
+      </svg>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-kicker">Январь 2027 · Региональный проект</div>
+          <h1>Зимняя эстафета Советов Первых</h1>
+          <p class="hero-lead">
+            Единый трекер передачи эстафеты по муниципалитетам Республики Коми:
+            актуальные задания, проверка отчётов и живой рейтинг местных отделений.
+          </p>
+          <div class="hero-stats">
+            <div class="stat-pill">
+              <span class="stat-val" id="stat-done">0</span>
+              <span class="stat-lbl">отделений выполнили</span>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-val" id="stat-active">0</span>
+              <span class="stat-lbl">сейчас в работе</span>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-val" id="stat-total">0</span>
+              <span class="stat-lbl">всего муниципалитетов</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="relay-card" aria-label="Текущий этап эстафеты">
+          <div class="relay-card-top">
+            <span class="relay-live"><span class="pulse-dot"></span> Раунд 3 из 4 активен</span>
+            <span class="relay-deadline">До 25 января</span>
+          </div>
+          <h2>Эстафета передана:</h2>
+          <div class="relay-chain">
+            <span class="city-prev">г. Сыктывкар</span>
+            <span class="chain-arrow" aria-hidden="true">→</span>
+            <span class="city-now" id="current-holder">г. Усинск</span>
+          </div>
+          <p class="relay-task-desc">
+            <strong>Задание раунда:</strong> провести тёплую акцию в первичном отделении,
+            выложить фотоотчёт в ВК с хештегом <code>#ЗимняяЭстафетаКоми</code> и передать ход следующему городу.
+          </p>
+          <div class="relay-progress">
+            <div class="progress-head">
+              <span>Прогресс республики</span>
+              <strong id="progress-percent">0%</strong>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar-wrap">
+              <div class="progress-fill" id="progress-fill"></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Rounds Timeline -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Этапы эстафеты</h2>
+          <p class="section-note">Механика: «+» в комментариях → выполнение в муниципалитете → передача хода</p>
+        </div>
+        <div class="rounds-grid">
+          <article class="round-card is-done">
+            <span class="round-status">Завершён</span>
+            <h3>Раунд 1 · Старт зимы</h3>
+            <p>Знакомство команд и зимний челлендж активности в первичных отделениях.</p>
+          </article>
+          <article class="round-card is-done">
+            <span class="round-status">Завершён</span>
+            <h3>Раунд 2 · Полезные привычки</h3>
+            <p>Создание памятки или серии карточек для сверстников по брендбуку.</p>
+          </article>
+          <article class="round-card is-active">
+            <span class="round-status">Идёт сейчас</span>
+            <h3>Раунд 3 · Забота рядом</h3>
+            <p>Организация доброй акции в своём муниципалитете и отчёт в соцсетях.</p>
+          </article>
+          <article class="round-card">
+            <span class="round-status">Скоро</span>
+            <h3>Раунд 4 · Финал</h3>
+            <p>Подведение итогов по баллам и награждение лучших отделений Коми.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Leaderboard Table -->
+    <section class="section section-table">
+      <div class="container">
+        <div class="toolbar">
+          <div>
+            <h2 id="rating-title">Рейтинг местных отделений</h2>
+            <p class="section-note">Нажмите «Оценить», чтобы протестировать пересчёт баллов жюри</p>
+          </div>
+          <div class="controls">
+            <label class="search-field">
+              <span class="sr-only">Поиск муниципалитета</span>
+              <input type="search" id="search-input" placeholder="Поиск города или района..." />
+            </label>
+            <div class="filter-pills" role="group" aria-label="Фильтр по статусу">
+              <button type="button" class="pill is-selected" data-filter="all">Все</button>
+              <button type="button" class="pill" data-filter="done">Выполнили</button>
+              <button type="button" class="pill" data-filter="active">В работе</button>
+              <button type="button" class="pill" data-filter="wait">Ожидают</button>
+            </div>
+          </div>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="rating-title" class="table-wrapper">
+          <table id="rating-table">
+            <caption class="sr-only">Рейтинг муниципалитетов Республики Коми в Зимней эстафете</caption>
+            <thead>
+              <tr>
+                <th scope="col">Муниципалитет</th>
+                <th scope="col">Статус</th>
+                <th scope="col">Раунды</th>
+                <th scope="col">Отчёт</th>
+                <th scope="col">Баллы</th>
+                <th scope="col">Оценка жюри</th>
+              </tr>
+            </thead>
+            <tbody id="rating-tbody">
+              <!-- Populated by app.js -->
+            </tbody>
+          </table>
+        </div>
+
+        <div class="table-footer">
+          <span class="demo-hint">Данные сохраняются локально в браузере (демо-режим).</span>
+          <button type="button" class="btn btn-ghost" id="reset-demo-btn">Сбросить демо-данные</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/logo_short_white.png" alt="Первые" class="footer-logo" />
+        <span>Региональный Совет Первых · Республика Коми</span>
+      </div>
+      <div class="footer-meta">Прототип подготовлен командой медиа · МАОУ «Лицей» г. Усинск</div>
+    </div>
+  </footer>
+
+  <!-- Native Modal Dialog for Jury Scoring -->
+  <dialog id="score-dialog" closedby="any" aria-labelledby="score-dialog-title">
+    <div class="dialog-inner">
+      <div class="dialog-header">
+        <h1 id="score-dialog-title">Оценка задания</h1>
+        <form method="dialog">
+          <button type="submit" value="cancel" class="btn-close" aria-label="Закрыть окно">✕</button>
+        </form>
+      </div>
+
+      <form id="score-form" class="dialog-form">
+        <div class="field">
+          <label for="dialog-city">Муниципалитет</label>
+          <select id="dialog-city" name="city" autofocus></select>
+        </div>
+
+        <div class="field">
+          <label for="dialog-status">Статус эстафеты</label>
+          <select id="dialog-status" name="status">
+            <option value="done">Выполнено</option>
+            <option value="active">В работе</option>
+            <option value="wait">Ожидает хода</option>
+          </select>
+        </div>
+
+        <div class="criteria-grid">
+          <div class="field">
+            <label for="crit-creative">Креативность (0–10)</label>
+            <input type="number" id="crit-creative" min="0" max="10" value="9" required />
+          </div>
+          <div class="field">
+            <label for="crit-brand">Брендбук (0–10)</label>
+            <input type="number" id="crit-brand" min="0" max="10" value="10" required />
+          </div>
+          <div class="field">
+            <label for="crit-reach">Охват (0–10)</label>
+            <input type="number" id="crit-reach" min="0" max="10" value="8" required />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="dialog-link">Ссылка на пост-отчёт (ВК)</label>
+          <input type="url" id="dialog-link" placeholder="https://vk.com/wall-..." />
+        </div>
+
+        <div class="dialog-actions">
+          <button type="button" class="btn btn-ghost" id="dialog-cancel-btn">Отмена</button>
+          <button type="submit" class="btn btn-primary">Сохранить баллы</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
